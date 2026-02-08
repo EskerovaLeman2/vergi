@@ -1,0 +1,353 @@
+/* LJ Exclusive Financial Consulting - Global Styles 
+   Architect: Elite Lead 
+*/
+
+:root {
+    --gold: #c5a059;
+    --dark: #0a0a0a;
+    --grey: #1a1a1a;
+    --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- NAVIGATION --- */
+.main-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 25px 50px;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(15px);
+    transition: var(--transition);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.desktop-menu a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.desktop-menu a:hover {
+    color: var(--gold);
+}
+
+/* Mobile Toggle Button */
+.mobile-toggle {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 24px;
+    cursor: pointer;
+    display: none; /* Desktopda gizli */
+}
+
+/* Mobile Side Menu */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background: var(--dark);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s ease-in-out;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu a {
+    color: #fff;
+    font-size: 28px;
+    margin: 15px 0;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 2px;
+}
+
+.close-mobile {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 40px;
+}
+
+/* --- HERO SECTION --- */
+.hero-full {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1500');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 8vw, 75px); /* Ekrana görə avtomatik ölçü */
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.hero-content h1 span {
+    color: var(--gold);
+}
+
+/* --- BUTTONS --- */
+.btn-gold {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 18px 45px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-gold:hover {
+    background: #fff;
+    transform: translateY(-5px);
+}
+
+.btn-gold-sm {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 10px 25px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.btn-line {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 18px 45px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+/* --- CARDS & PORTFOLIO --- */
+.elegant-card {
+    background: var(--grey);
+    overflow: hidden;
+    position: relative;
+    height: 480px;
+    cursor: pointer;
+    transition: 0.5s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-img {
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.4;
+    transition: 0.8s;
+}
+
+.elegant-card:hover .card-img {
+    transform: scale(1.1);
+    opacity: 0.2;
+}
+
+.card-info {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+}
+
+.card-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    height: 450px;
+    cursor: pointer;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 1s;
+    opacity: 0.6;
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+}
+
+/* --- MODAL --- */
+.service-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-inner {
+    background: #111;
+    width: 95%;
+    max-width: 900px;
+    padding: 50px;
+    position: relative;
+    border: 1px solid #333;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* --- UTILS --- */
+.py-custom {
+    padding: 100px 0;
+}
+
+.section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 20px;
+}
+
+.luxury-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    padding: 15px 0;
+    color: #fff;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.luxury-input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.content-view {
+    display: none;
+    padding-top: 20px; /* Header ilə yazı arasında vizual nəfəslik */
+}
+
+/* Hero bölməsi tam ekran olduğu üçün ona padding lazım deyil */
+#hero {
+    padding-top: 0;
+}
+.content-view.active {
+    display: block;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE (THE FIX) --- */
+@media (max-width: 991px) {
+    .main-nav { padding: 15px 25px; }
+    .mobile-toggle { display: block; }
+    .desktop-menu { display: none; }
+}
+
+@media (max-width: 768px) {
+    .py-custom { padding: 60px 0; }
+    .elegant-card { height: 380px; }
+    .portfolio-item { height: 350px; }
+    .btn-line { margin-left: 0; margin-top: 15px; width: 100%; }
+    .btn-gold { width: 100%; }
+    .hero-actions { display: flex; flex-direction: column; }
+    .modal-inner { padding: 30px 20px; }
+    .card-info { left: 20px; bottom: 20px; }
+}
